@@ -1,0 +1,8 @@
+node_modules/
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv/
+# Built by `npm run build`; shipped in the wheel, not committed.
+src/compas_threejs_joints/static/

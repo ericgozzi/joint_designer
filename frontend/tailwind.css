@@ -1,0 +1,4 @@
+/* Only the utilities a plugin's own components use; the page already has the base styles. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "./theme.css";

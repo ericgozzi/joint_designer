@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=66"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compas_threejs_joints"
+version = "0.1.0"
+description = "The Joint Designer: design a compas_timber joint on a timeline, in the compas_threejs viewer, and get it as a Python file"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "compas>=2.15.1",
+    "compas_threejs",
+    "compas_timber",
+]
+
+# app.py's plugins (Essentials, Layers), and the tests
+[dependency-groups]
+dev = [
+    "compas_threejs_plugins",
+    "httpx2",
+    "pytest",
+]
+
+# Locked sources, as compas_threejs_timber: the viewer's plugin API is on the local
+# compas_threejs checkout, and compas_timber needs main (3.0.x).
+[tool.uv.sources]
+compas_threejs = { path = "../compas_threejs", editable = true }
+compas_threejs_plugins = { path = "../compas_threejs_plugins", editable = true }
+compas_timber = { git = "https://github.com/gramaziokohler/compas_timber", branch = "main" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# The built frontend (npm run build) ships inside the wheel.
+[tool.setuptools.package-data]
+"*" = ["static/*/*"]
+
+[tool.ruff]
+line-length = 179
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# One import per line, as compas_timber (and the generated files)
+[tool.ruff.lint.isort]
+force-single-line = true
